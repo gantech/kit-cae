@@ -10,29 +10,10 @@
 
 local ext = get_current_extension_info()
 
+-- That will also link whole current "target" folder into as extension target folder:
 project_ext (ext)
     repo_build.prebuild_link {
         { "data", ext.target_dir.."/data" },
         { "docs", ext.target_dir.."/docs" },
+        { "python", ext.target_dir.."/omni/cae/netcdf4" },
     }
-
--- C++ Carbonite plugin
-project_ext_plugin(ext, "omni.cae.hdf5.plugin")
-    local plugin_name = "omni.cae.hdf5"
-
-    add_files("impl", "plugins/"..plugin_name)
-
-    includedirs {
-        "plugins/"..plugin_name,
-    }
-
-    -- TODO: need to copy the libs for runtime dependencies.
-    filter { "configurations:debug" }
-        runtime "Debug"
-    filter  { "configurations:release" }
-        runtime "Release"
-    filter {}
-
-    add_usd({ "sdf", "vt", "usd", "usdGeom" })
-    add_cae_usd_schemas({"omniCae"})
-    add_hdf5()

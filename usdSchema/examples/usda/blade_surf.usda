@@ -1,0 +1,75 @@
+#usda 1.0
+(
+    defaultPrim = "Root"
+    upAxis = "Y"
+)
+
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: LicenseRef-NvidiaProprietary
+#
+# NVIDIA CORPORATION, its affiliates and licensors retain all intellectual
+# property and proprietary rights in and to this material, related
+# documentation and any modifications thereto. Any use, reproduction,
+# disclosure or distribution of this material and related documentation
+# without an express license agreement from NVIDIA CORPORATION or
+#  its affiliates is strictly prohibited.
+
+def Xform "Root"
+{
+    def Xform "BladeSurf_exodus"
+    {
+        def Scope "BladeSurf_exodus_netcdf"
+        {
+            class "ExodusFieldArrayClass"
+            {
+                uniform token fieldAssociation
+                asset[] fileNames = [@blade_surf.e@]
+            }
+
+            def CaeDataSet "ExodusMesh" (
+                apiSchemas = ["CaeSidsUnstructuredAPI"]
+            )
+            {
+                rel cae:sids:elementConnectivity = </Root/BladeSurf_exodus/BladeSurf_exodus_netcdf/NetCDF4Arrays/element_connectivity>
+                rel cae:sids:elementStartOffset
+                uniform token cae:sids:elementType = "QUAD_4"
+                rel cae:sids:gridCoordinates = [
+                    </Root/BladeSurf_exodus/BladeSurf_exodus_netcdf/NetCDF4Arrays/coords_0>,
+                    </Root/BladeSurf_exodus/BladeSurf_exodus_netcdf/NetCDF4Arrays/coords_1>,
+                    </Root/BladeSurf_exodus/BladeSurf_exodus_netcdf/NetCDF4Arrays/coords_2>,
+                ]
+            }
+
+            def Scope "NetCDF4Arrays"
+            {
+                def CaeNumPyFieldArray "coords_0"
+                {
+                    string arrayName = "coordx"
+                    uniform token fieldAssociation
+                    asset[] fileNames = [blade_surf.e@]
+                }
+
+                def CaeNumPyFieldArray "coords_1"
+                {
+                    string arrayName = "coordy"
+                    uniform token fieldAssociation
+                    asset[] fileNames = [blade_surf.e@]
+                }
+
+                def CaeNumPyFieldArray "coords_2"
+                {
+                    string arrayName = "coordz"
+                    uniform token fieldAssociation
+                    asset[] fileNames = [blade_surf.e@]
+                }
+
+                def CaeNumPyFieldArray "element_connectivity"
+                {
+                    string arrayName = "connect1"
+                    uniform token fieldAssociation
+                    asset[] fileNames = [blade_surf.e@]
+                }
+            }
+        }
+    }
+}

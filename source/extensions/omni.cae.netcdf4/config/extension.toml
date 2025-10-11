@@ -9,34 +9,41 @@
 #  its affiliates is strictly prohibited.
 
 [package]
+# Semantic Versionning is used: https://semver.org/
 version = "1.0.0"
-title = "CAE NETCDF4 Data"
-description = "Extension that provides NETCDF4 data delegate for reading NETCDF4 field arrays."
-category = "CAE"
+
+# The title and description fields are primarly for displaying extension info in UI
+title = "CAE NETCDF4"
+description = "Extension that provides file data delegate for reading netcdf4 files."
+
+# Path (relative to the root) or content of readme markdown file for UI.
 readme  = "docs/README.md"
-keywords = ["kit", "cae", "netcdf4", "data"]
-changelog = "docs/CHANGELOG.md"
+
+# One of categories for UI.
+category = "CAE"
+
+# Keywords for the extension
+keywords = ["kit", "cae", "netcdf4"]
+
+# Location of change log file in target (final) folder of extension, relative to the root.
+# More info on writing changelog: https://keepachangelog.com/en/1.0.0/
+changelog="docs/CHANGELOG.md"
+
+# Icon is shown in Extensions window, it is recommended to be square, of size 256x256.
 icon = "data/icon.png"
 
 [dependencies]
+"omni.usd" = {}
+"omni.cae.schema" = {}
 "omni.cae.data" = {}
-"omni.cae.netcdf4_libs" = {}
+"omni.client" = {}
 
-[settings]
-# enable/disable downsampling of floating point arrays
-exts."omni.cae.netcdf4".convertDoubleToFloats = true
-
-[[native.plugin]]
-path = "bin/*.plugin"
-recursive = false
+# Main python module this extension provides, it will be publicly available as "import omni.example.hello".
+[[python.module]]
+name = "omni.cae.netcdf4"
 
 [documentation]
 pages = [
     "docs/Overview.md",
     "docs/CHANGELOG.md",
-]
-
-[[test]]
-dependencies = [
-    "omni.cae.testing",
 ]
