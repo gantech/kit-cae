@@ -39,8 +39,11 @@ class NetCDF4DataDelegate(DataDelegateBase):
             dataset =  nc.Dataset(get_local_file(f.resolvedPath)[1], 'r')
             if arrayName == "faceVertexCounts":
                 #This is a hack to get the array for CaeMeshAPI
-                return dataset.dimensions['num_nod_per_el1'].size  * np.ones(dataset.dimensions['num_el_in_blk1'].size
-            else if arrayName in dataset.variables.keys():
+                return dataset.dimensions['num_nod_per_el1'].size  * np.ones(dataset.dimensions['num_el_in_blk1'].size)
+            elif arrayName == "connect1":
+                #This is a hack to get the element connectivity for CaeMeshAPI
+                return dataset['connect1'][:].flatten().filled() - 1
+            elif arrayName in dataset.variables.keys():
                 arrays = []
                 array = dataset[arrayName][:].flatten().filled()
                 # this seems funny, but for pickled files, the np array type

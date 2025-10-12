@@ -103,6 +103,20 @@ class CaeNetCDF4FieldArray "CaeNetCDF4FieldArray" (
 
 }
 
+class CaeExodusSurfFieldArray "CaeExodusSurfFieldArray" (
+    inherits = </CaeFieldArray>
+    doc = "Defines a Exodus Surface data array in NumPy format"
+    customData = {
+        string className = "ExodusSurfFieldArray"
+    }
+)
+{
+    string arrayName = "" (
+        doc = "Specifies the name for the array in the Exodus file."
+        displayName = "Array Name"
+    )
+
+}
 
 class CaeHdf5FieldArray "CaeHdf5FieldArray" (
     inherits = </CaeFieldArray>

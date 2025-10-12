@@ -18,5 +18,5 @@ logger = getLogger(__name__)
 
 
 # Install the netCDF4 package if not already available
-pip_install(package="cftime", version="1.6.4", module="cftime", required=True)
+pip_install(package="cftime", version="1.6.4.post1", module="cftime", required=True)
 pip_install(package="netCDF4", version="1.7.2", module="netCDF4", required=True)
