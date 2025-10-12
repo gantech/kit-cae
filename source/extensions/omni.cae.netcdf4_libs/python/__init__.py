@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: LicenseRef-NvidiaProprietary
+#
+# NVIDIA CORPORATION, its affiliates and licensors retain all intellectual
+# property and proprietary rights in and to this material, related
+# documentation and any modifications thereto. Any use, reproduction,
+# disclosure or distribution of this material and related documentation
+# without an express license agreement from NVIDIA CORPORATION or
+#  its affiliates is strictly prohibited.
+
+__all__ = []
+
+from logging import getLogger
+
+from omni.cae.pipapi import pip_install
+
+logger = getLogger(__name__)
+
+
+# Install the netCDF4 package if not already available
+pip_install(package="cftime", version="1.6.4", module="cftime", required=True)
+pip_install(package="netCDF4", version="1.7.2", module="netCDF4", required=True)
