@@ -35,10 +35,13 @@ class NetCDF4DataDelegate(DataDelegateBase):
         primT = cae.NetCDF4FieldArray(prim)
         arrayName = primT.GetArrayNameAttr().Get(time)
         fileNames = primT.GetFileNamesAttr().Get(time)
-        arrays = []
         for f in fileNames:
             dataset =  nc.Dataset(get_local_file(f.resolvedPath)[1], 'r')
-            if arrayName in dataset.variables.keys():
+            if arrayName == "faceVertexCounts":
+                #This is a hack to get the array for CaeMeshAPI
+                return dataset.dimensions['num_nod_per_el1'].size  * np.ones(dataset.dimensions['num_el_in_blk1'].size
+            else if arrayName in dataset.variables.keys():
+                arrays = []
                 array = dataset[arrayName][:].flatten().filled()
                 # this seems funny, but for pickled files, the np array type
                 # checks in DataDelegateBindingsPython.cpp fail so we do this explicit conversion
@@ -56,7 +59,7 @@ class NetCDF4DataDelegate(DataDelegateBase):
                 elif array.dtype == np.float64:
                     array = array.astype(np.float64)
                 arrays.append(array)
-        return np.concatenate(arrays) if arrays else None
+                return np.concatenate(arrays) if arrays else None
 
     def can_provide(self, prim: Usd.Prim) -> bool:
         return prim and prim.IsValid() and prim.IsA(cae.NetCDF4FieldArray)
