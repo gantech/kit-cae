@@ -37,6 +37,7 @@ icon = "data/icon.png"
 "omni.cae.schema" = {}
 "omni.cae.data" = {}
 "omni.client" = {}
+"omni.cae.netcdf4_libs" = {}
 
 # Main python module this extension provides, it will be publicly available as "import omni.example.hello".
 [[python.module]]

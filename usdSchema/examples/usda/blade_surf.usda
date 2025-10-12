@@ -4,16 +4,6 @@
     upAxis = "Y"
 )
 
-# SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-# SPDX-License-Identifier: LicenseRef-NvidiaProprietary
-#
-# NVIDIA CORPORATION, its affiliates and licensors retain all intellectual
-# property and proprietary rights in and to this material, related
-# documentation and any modifications thereto. Any use, reproduction,
-# disclosure or distribution of this material and related documentation
-# without an express license agreement from NVIDIA CORPORATION or
-#  its affiliates is strictly prohibited.
-
 def Xform "Root"
 {
     def Xform "BladeSurf_exodus"
@@ -32,42 +22,44 @@ def Xform "Root"
             {
                 rel cae:sids:elementConnectivity = </Root/BladeSurf_exodus/BladeSurf_exodus_netcdf/NetCDF4Arrays/element_connectivity>
                 rel cae:sids:elementStartOffset
+                uniform uint64 cae:sids:elementRangeStart = 1
+                uniform uint64 cae:sids:elementRangeEnd = 214172
                 uniform token cae:sids:elementType = "QUAD_4"
                 rel cae:sids:gridCoordinates = [
-                    </Root/BladeSurf_exodus/BladeSurf_exodus_netcdf/NetCDF4Arrays/coords_0>,
-                    </Root/BladeSurf_exodus/BladeSurf_exodus_netcdf/NetCDF4Arrays/coords_1>,
-                    </Root/BladeSurf_exodus/BladeSurf_exodus_netcdf/NetCDF4Arrays/coords_2>,
+                    </Root/BladeSurf_exodus/BladeSurf_exodus_netcdf/NetCDF4Arrays/coordx>,
+                    </Root/BladeSurf_exodus/BladeSurf_exodus_netcdf/NetCDF4Arrays/coordy>,
+                    </Root/BladeSurf_exodus/BladeSurf_exodus_netcdf/NetCDF4Arrays/coordz>,
                 ]
             }
 
             def Scope "NetCDF4Arrays"
             {
-                def CaeNumPyFieldArray "coords_0"
+                def CaeNetCDF4FieldArray "coordx"
                 {
                     string arrayName = "coordx"
-                    uniform token fieldAssociation
-                    asset[] fileNames = [blade_surf.e@]
+                    uniform token fieldAssociation = "vertex"
+                    asset[] fileNames = [@blade_surf.e@]
                 }
 
-                def CaeNumPyFieldArray "coords_1"
+                def CaeNetCDF4FieldArray "coordy"
                 {
                     string arrayName = "coordy"
-                    uniform token fieldAssociation
-                    asset[] fileNames = [blade_surf.e@]
+                    uniform token fieldAssociation = "vertex"
+                    asset[] fileNames = [@blade_surf.e@]
                 }
 
-                def CaeNumPyFieldArray "coords_2"
+                def CaeNetCDF4FieldArray "coordz"
                 {
                     string arrayName = "coordz"
-                    uniform token fieldAssociation
-                    asset[] fileNames = [blade_surf.e@]
+                    uniform token fieldAssociation = "vertex"
+                    asset[] fileNames = [@blade_surf.e@]
                 }
 
-                def CaeNumPyFieldArray "element_connectivity"
+                def CaeNetCDF4FieldArray "element_connectivity"
                 {
                     string arrayName = "connect1"
                     uniform token fieldAssociation
-                    asset[] fileNames = [blade_surf.e@]
+                    asset[] fileNames = [@blade_surf.e@]
                 }
             }
         }

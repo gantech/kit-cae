@@ -92,7 +92,7 @@ class CaeNetCDF4FieldArray "CaeNetCDF4FieldArray" (
     inherits = </CaeFieldArray>
     doc = "Defines a NetCDF4 data array in NumPy format"
     customData = {
-        string className = "CaeNetCDF4FieldArray"
+        string className = "NetCDF4FieldArray"
     }
 )
 {

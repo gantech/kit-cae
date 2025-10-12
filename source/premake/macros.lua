@@ -83,6 +83,6 @@ function add_cgns()
         -- -- necessary to use rpath to ensure libraries are correctly found transitively.
         -- -- linkoptions{"-Wl,--disable-new-dtags"}
         -- removeflags { "FatalCompileWarnings", "UndefinedIdentifiers" }
-        -- buildoptions { "-Wno-error=undef", "-Wno-deprecated", "-Wno-deprecated-declarations" }
+        -- buildoptions { "-Wno-error", "-Wno-deprecated", "-Wno-deprecated-declarations" }
     filter {}
 end

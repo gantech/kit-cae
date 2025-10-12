@@ -32,15 +32,14 @@ class NetCDF4DataDelegate(DataDelegateBase):
         super().__init__(extId)
 
     def get_field_array(self, prim: Usd.Prim, time: Usd.TimeCode) -> np.ndarray:
-        primT = cae.NumPyFieldArray(prim)
+        primT = cae.NetCDF4FieldArray(prim)
         arrayName = primT.GetArrayNameAttr().Get(time)
         fileNames = primT.GetFileNamesAttr().Get(time)
-        allowPickle = primT.GetAllowPickleAttr().Get(time)
         arrays = []
         for f in fileNames:
             dataset =  nc.Dataset(get_local_file(f.resolvedPath)[1], 'r')
             if arrayName in dataset.variables.keys():
-                array = dataset[arrayName][:].flatten()
+                array = dataset[arrayName][:].flatten().filled()
                 # this seems funny, but for pickled files, the np array type
                 # checks in DataDelegateBindingsPython.cpp fail so we do this explicit conversion
                 # here to avoid that issue.
@@ -60,4 +59,4 @@ class NetCDF4DataDelegate(DataDelegateBase):
         return np.concatenate(arrays) if arrays else None
 
     def can_provide(self, prim: Usd.Prim) -> bool:
-        return prim and prim.IsValid() and prim.IsA(cae.NumPyFieldArray)
+        return prim and prim.IsValid() and prim.IsA(cae.NetCDF4FieldArray)
