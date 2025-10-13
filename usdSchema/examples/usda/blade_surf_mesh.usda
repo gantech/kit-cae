@@ -36,7 +36,7 @@ def Xform "Root"
 
                 def CaeExodusSurfFieldArray "faceVertexIndices"
                 {
-                    string arrayName = "connect1"
+                    string arrayName = "faceVertexIndices"
                     uniform token fieldAssociation
                     asset[] fileNames = [@blade_surf.e@]
                 }
